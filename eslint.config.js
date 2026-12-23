@@ -1,0 +1,20 @@
+const js = require("@eslint/js");
+
+module.exports = [
+  {
+    files: ["src/**/*.js", "scripts/**/*.js", "tests/**/*.js"],
+    ...js.configs.recommended,
+    languageOptions: {
+      sourceType: "commonjs",
+      globals: {
+        __dirname: "readonly",
+        URLSearchParams: "readonly",
+        console: "readonly",
+        fetch: "readonly",
+        module: "readonly",
+        process: "readonly",
+        require: "readonly",
+      },
+    },
+  },
+];
